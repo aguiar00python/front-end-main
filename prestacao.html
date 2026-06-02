@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prestação de Contas — AAPM SENAI Francisco Matarazzo</title>
+  
+  <link rel="stylesheet" href="CSS.css" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    .contas-section { padding: 120px 0 60px 0; }
+    
+    /* Grid de Resumo Público */
+    .resumo-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    
+    /* customizações para a tabela de prestação */
+    .admin-locked-box {
+      background: var(--cinza-bg);
+      border: 2px dashed var(--cinza-borda);
+      border-radius: var(--radius);
+      padding: 3rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    
+    .tabela-contas {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      background: var(--branco);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+    }
+    
+    .tabela-contas th, .tabela-contas td {
+      padding: 1rem;
+      text-align: left;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--cinza-borda);
+    }
+    
+    .tabela-contas th {
+      background: var(--azul);
+      color: var(--branco);
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    
+    .status-badge {
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .status-badge.entrada { background: #e6f9f0; color: #1a7a4a; }
+    .status-badge.saida { background: #fdeaea; color: #c0392b; }
+    
+    #admin-panel { display: none; margin-top: 2rem; }
+
+    @media (max-width: 768px) {
+      .resumo-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled">
+    <div class="nav-brand">
+      <div class="brand-icon">A</div>
+      <div class="brand-text">
+        <span class="brand-name">AAPM</span>
+        <span class="brand-sub">SENAI</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button id="btn-mock-auth" class="btn-nav" onclick="toggleAdminView()">Acesso Admin</button>
+      <a href="index.html" class="btn-ghost" style="color: var(--azul); border-color: var(--cinza-borda);">Voltar</a>
+    </div>
+  </nav>
+
+  <section class="contas-section">
+    <div class="container">
+      
+      <div class="section-header centered">
+        <div class="section-label">Transparência Financeira</div>
+        <h1 class="section-title">Prestação de <em>Contas</em></h1>
+        <p class="section-desc">Demonstrativo de arrecadações e investimentos realizados em prol dos estudantes do SENAI Francisco Matarazzo.</p>
+      </div>
+
+      <div class="resumo-cards">
+        <div class="pilar-card" data-num="01">
+          <h3 style="color: #1a7a4a;">Total Arrecadado</h3>
+          <p style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--texto);">R$ 24.500,00</p>
+          <span>Origem: Eventos, Loja AAPM e contribuições voluntárias.</span>
+        </div>
+        <div class="pilar-card" data-num="02">
+          <h3 style="color: #c0392b;">Investimentos / Saídas</h3>
+          <p style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--texto);">R$ 14.220,00</p>
+          <span>Destinado a insumos, manutenção e apoio a eventos.</span>
+        </div>
+        <div class="pilar-card featured" data-num="03">
+          <h3>Saldo em Caixa</h3>
+          <p style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--branco);">R$ 10.280,00</p>
+          <span>Recurso disponível para projetos do próximo semestre.</span>
+        </div>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--cinza-borda); margin: 3rem 0;">
+
+      <h2 class="section-title" style="font-size: 1.8rem;">Detalhamento dos Lançamentos</h2>
+      
+      <div id="admin-lock-msg" class="admin-locked-box">
+        <span style="font-size: 2.5rem;">🔒</span>
+        <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: var(--texto); margin: 0.5rem 0;">Visualização Restrita</h3>
+        <p style="color: var(--texto-med); margin-bottom: 1.5rem;">O livro-caixa detalhado com as contas criadas está disponível apenas para membros administradores da diretoria da AAPM.</p>
+        <button class="btn-primary" onclick="simularLogin()">Simular Acesso Admin</button>
+      </div>
+
+      <div id="admin-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--creme); padding: 1rem; border-radius: var(--radius-sm); border-left: 4px solid var(--laranja);">
+          <p style="font-size: 0.9rem; color: var(--texto);">Modo <strong>Administrador Ativo</strong>. Exibindo todos os registros internos do sistema.</p>
+          <button onclick="sairModoAdmin()" style="color: #c0392b; font-weight: bold; font-size: 0.85rem;">Sair do Modo Admin</button>
+        </div>
+
+        <table class="tabela-contas">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Descrição do Lançamento</th>
+              <th>Categoria</th>
+              <th>Tipo</th>
+              <th>Valor (R$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01/06/2026</td>
+              <td>Arrecadação de Vendas — Loja da AAPM (Fita Métrica e Jalecos)</td>
+              <td>Loja Física</td>
+              <td><span class="status-badge entrada">Entrada</span></td>
+              <td style="font-weight: bold; color: #1a7a4a;">+ 3.450,00</td>
+            </tr>
+            <tr>
+              <td>25/05/2026</td>
+              <td>Compra de aviamentos e tecidos para o laboratório de Costura</td>
+              <td>Insumos Pedagógicos</td>
+              <td><span class="status-badge saida">Saída</span></td>
+              <td style="font-weight: bold; color: #c0392b;">- 1.200,00</td>
+            </tr>
+            <tr>
+              <td>18/05/2026</td>
+              <td>Manutenção preventiva da Máquina de Costura Reta Industrial</td>
+              <td>Infraestrutura</td>
+              <td><span class="status-badge saida">Saída</span></td>
+              <td style="font-weight: bold; color: #c0392b;">- 450,00</td>
+            </tr>
+            <tr>
+              <td>12/05/2026</td>
+              <td>Patrocínio recebido de Tecelagem local do Brás para Feira de Moda</td>
+              <td>Doação / Parceria</td>
+              <td><span class="status-badge entrada">Entrada</span></td>
+              <td style="font-weight: bold; color: #1a7a4a;">+ 5.000,00</td>
+            </tr>
+            <tr>
+              <td>05/05/2026</td>
+              <td>Impressão de apostilas e cartilhas de segurança têxtil CIPA</td>
+              <td>Gráfica / Material</td>
+              <td><span class="status-badge saida">Saída</span></td>
+              <td style="font-weight: bold; color: #c0392b;">- 680,00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // Função simples para fins de demonstração (simula a validação de privilégios de Admin)
+    function simularLogin() {
+      let senha = prompt("Digite a senha de Administrador da AAPM (Dica: digite 'admin'):");
+      
+      if(senha === "admin") {
+        localStorage.setItem("aapm_role", "admin");
+        checarAcesso();
+      } else {
+        alert("Senha incorreta! Acesso negado.");
+      }
+    }
+
+    function sairModoAdmin() {
+      localStorage.removeItem("aapm_role");
+      checarAcesso();
+    }
+
+    function toggleAdminView() {
+      if(localStorage.getItem("aapm_role") === "admin") {
+        sairModoAdmin();
+      } else {
+        simularLogin();
+      }
+    }
+
+    function checarAcesso() {
+      const isAdmin = localStorage.getItem("aapm_role") === "admin";
+      const lockBox = document.getElementById("admin-lock-msg");
+      const adminPanel = document.getElementById("admin-panel");
+      const btnAuth = document.getElementById("btn-mock-auth");
+
+      if (isAdmin) {
+        lockBox.style.display = "none";
+        adminPanel.style.display = "block";
+        btnAuth.textContent = "Sair do Admin";
+        btnAuth.style.background = "#c0392b";
+      } else {
+        lockBox.style.display = "block";
+        adminPanel.style.display = "none";
+        btnAuth.textContent = "Acesso Admin";
+        btnAuth.style.background = "var(--laranja)";
+      }
+    }
+
+    // Executa ao carregar a página para manter o estado persistido se desejado
+    window.onload = checarAcesso;
+  </script>
+
+</body>
+</html>

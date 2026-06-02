@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comunicados Oficiais — SENAI Francisco Matarazzo</title>
+  
+  <link rel="stylesheet" href="CSS.css" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Ajustes específicos para a página de comunicados */
+    .comunicados-section {
+      padding: 120px 0 60px 0;
+    }
+    .comunicados-grid-page {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .comunicado-tag-data {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--texto-light);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .comunicado-fixado {
+      border-color: var(--laranja) !important;
+      background: var(--creme) !important;
+    }
+    .badge-fixado {
+      background: var(--laranja);
+      color: var(--branco);
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      float: right;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">A</div>
+      <div class="brand-text">
+        <span class="brand-name">AAPM</span>
+        <span class="brand-sub">SENAI</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="index.html" class="btn-ghost" style="color: var(--azul); border-color: var(--cinza-borda);">Voltar ao Site</a>
+    </div>
+  </nav>
+
+  <section class="comunicados-section">
+    <div class="container">
+      
+      <div class="section-header centered">
+        <div class="section-label">Mural de Avisos</div>
+        <h1 class="section-title">Comunicados <em>SENAI Brás</em></h1>
+        <p class="section-desc">Fique por dentro das atualizações, eventos e notas oficiais da Escola SENAI Francisco Matarazzo em conjunto com a AAPM.</p>
+      </div>
+
+      <div class="comunicados-grid-page">
+        
+        <div class="pilar-card comunicado-fixado">
+          <span class="badge-fixado">📢 FIXADO</span>
+          <span class="comunicado-tag-data">📅 02 de Junho de 2026</span>
+          <h3>Período de Rematrículas e Novas Inscrições</h3>
+          <p>A secretaria da Escola SENAI Francisco Matarazzo informa que o prazo para a rematrícula dos Cursos Técnicos (Têxtil, Vestuário e Aprendizagem Industrial) para o próximo semestre já está aberto. Garanta sua vaga pelo portal do aluno ou presencialmente.</p>
+          <ul style="margin-top: 10px;">
+            <li>Prazo final: Até 25/06</li>
+            <li>Documentação pendente deve ser entregue na secretaria</li>
+          </ul>
+        </div>
+
+        <div class="pilar-card">
+          <span class="comunicado-tag-data">📅 28 de Maio de 2026</span>
+          <h3>Feira de Talentos e Moda Têxtil 2026</h3>
+          <p>Preparem-se! Estão abertas as inscrições para os grupos de alunos que desejam expor seus projetos e coleções na nossa tradicional Feira de Profissões e Talentos do Brás. A AAPM estará apoiando com a infraestrutura dos stands.</p>
+          <ul style="margin-top: 10px;">
+            <li>Retirada de edital na sala da AAPM</li>
+            <li>Categorias: Tecnologia Têxtil e Automação Conectada</li>
+          </ul>
+        </div>
+
+        <div class="pilar-card">
+          <span class="comunicado-tag-data">📅 20 de Maio de 2026</span>
+          <h3>Novas Vagas de Estágio no Brás e Região</h3>
+          <p>O setor de Relacionamento com a Indústria do SENAI atualizou o painel com 15 novas vagas de estágio em tecelagem, modelagem industrial e gestão de produção para alunos ativos do período noturno.</p>
+          <ul style="margin-top: 10px;">
+            <li>Envio de currículos pelo painel oficial</li>
+            <li>Necessário ter 50% do curso concluído</li>
+          </ul>
+        </div>
+
+        <div class="pilar-card">
+          <span class="comunicado-tag-data">📅 15 de Maio de 2026</span>
+          <h3>Manutenção Preventiva nos Laboratórios</h3>
+          <p>Comunicamos que os laboratórios de Costura Especializada e Fiação passarão por manutenção preventiva nos dias 13 e 14 do próximo mês. As aulas práticas dessas datas serão remanejadas para salas teóricas acordadas com os docentes.</p>
+        </div>
+
+      </div>
+      
+    </div>
+  </section>
+
+</body>
+</html>
